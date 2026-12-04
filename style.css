@@ -1,0 +1,21 @@
+```css
+html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    background: 50% 50% no-repeat url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="mono"/></svg>');
+    background-color: #090a0f;
+    min-height: 100vh;
+}
+
+#gameOverPanel {
+    background-color: rgba(20, 20, 30, 0.9);
+    border: 2px solid #00d2ff;
+    border-radius: 15px;
+    color: #ffffff;
+    padding: 20px;
+    text-shadow: 0 0 10px #0
