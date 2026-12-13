@@ -27,6 +27,10 @@
             aspect-ratio: 360 / 640;
             max-height: 100vh;
         }
+        #offlineOverlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(9, 10, 15, 0.95); color: #ff0055; z-index: 1000; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; font-family: 'Orbitron', sans-serif; }
+        #offlineOverlay h2 { font-size: 28px; margin-bottom: 10px; text-shadow: 0 0 10px #ff0055; }
+        #offlineOverlay p { font-size: 16px; color: #cbd5e1; max-width: 300px; margin-bottom: 20px; }
+        #offlineOverlay button { background: #00E5FF; color: #090a0f; border: none; padding: 12px 24px; font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
         #loadingScreen { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: #090a0f; color: #00E5FF; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; font-family: 'Orbitron', sans-serif; }
         #gameTitleLoading { font-size: 20px; color: #ADFF2F; margin-bottom: 40px; letter-spacing: 4px; text-shadow: 0 0 15px #ADFF2F, 0 0 30px #ADFF2F; text-align: center; font-weight: bold; width: 90%; word-wrap: break-word; }
         #loadingText { font-size: 16px; color: #00E5FF; margin-bottom: 15px; text-shadow: 0 0 5px #00E5FF; }
@@ -133,7 +137,7 @@
         @keyframes modalPop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         #historyPanel { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(9, 10, 15, 0.95); z-index: 80; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; color: #ffffff; font-family: 'Orbitron', sans-serif; }
         .history-panel-content { background: rgba(18, 28, 42, 0.98); border: 2px solid #00E5FF; border-radius: 18px; padding: 28px 22px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 28px rgba(0, 229, 255, 0.25); position: relative; max-height: 80vh; display: flex; flex-direction: column; }
-        .history-panel-content h2 { margin: 0 0 24px 0; font-size: 24px; color: #00E5FF; text-shadow: 0 0 8px rgba(0, 229, 255, 0.5); }
+        .history-panel-content h2 { margin: 0 0 24px 0; font-size: 24px; color: #00E5FF; text-shadow: 0 0 8px rgba(0, 255, 0, 0.5); }
         .history-list-container { overflow-y: auto; flex-grow: 1; padding-right: 10px; }
         .history-close-x { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: #ffffff; font-size: 28px; cursor: pointer; transition: color 0.2s; }
         .history-close-x:hover { color: #ff0055; }
@@ -154,6 +158,13 @@
     </style>
 </head>
 <body>
+
+<div id="offlineOverlay">
+    <h2>⚠️ Sem Conexão</h2>
+    <p>Você precisa reconectar à internet para jogar e carregar anúncios.</p>
+    <button onclick="window.location.reload()">Tentar Novamente</button>
+</div>
+
 <div id="loadingScreen">
     <div id="gameTitleLoading">MOBILE GALAXY BREAKER</div>
     <div id="loadingText">Carregando: <span id="loadingPercent">0%</span></div>
@@ -216,7 +227,6 @@
     </div>
 </div>
 
-<!-- Modal de Sucesso Visual -->
 <div id="successModal">
     <div class="success-panel">
         <div class="success-icon">✓</div>
@@ -268,7 +278,6 @@
     <button class="btn btn-secondary" id="exitBtn" onclick="resetGame()">Sair</button>
 </div>
 
-<!-- Novo Modal de Anúncio -->
 <div id="adModal">
     <div class="ad-panel">
         <h2>Anúncio Premiado</h2>
@@ -282,6 +291,20 @@
 
 <script>
     const ADMOB_REWARD_ID = "ca-app-pub-9277636975442112/22605379960537992";
+    
+    // Verificação de Conexão
+    function checkNetworkStatus() {
+        const offlineOverlay = document.getElementById("offlineOverlay");
+        if (!navigator.onLine) {
+            offlineOverlay.style.display = "flex";
+        } else {
+            offlineOverlay.style.display = "none";
+        }
+    }
+    window.addEventListener('online', checkNetworkStatus);
+    window.addEventListener('offline', checkNetworkStatus);
+    checkNetworkStatus();
+
     const starCount = 100;
     for (let i = 0; i < starCount; i++) {
         const star = document.createElement('div');
@@ -614,7 +637,6 @@
     }
 
     function claimPoints() {
-        alert("Exibindo Anúncio Premiado: " + ADMOB_REWARD_ID);
         saveGameResult();
         
         let bonus = Math.floor(matchScore * 1.5);
@@ -1230,7 +1252,12 @@
         requestAnimationFrame(update);
     }
 
+    // Fluxo atualizado do AdMob
     function watchAd() {
+        if (!navigator.onLine) {
+            alert("Sem conexão com a internet. Verifique sua rede.");
+            return;
+        }
         lastAdReward = Math.floor(Math.random() * (150 - 30 + 1)) + 30;
         adRewardDisplay.innerText = `+${lastAdReward} Pontos`;
         adModal.style.display = "flex";
@@ -1281,4 +1308,4 @@
 
 </body>
 </html>
-```
+</artifact>
